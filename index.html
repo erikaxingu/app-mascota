@@ -58,6 +58,8 @@ const money=n=>'$'+Number(n||0).toLocaleString('es-MX');
 let pets=[],care=[],spend=[];
 let view='inicio',cur=0,tab='Resumen',sel=day(0),month=day(0).slice(0,7);
 let sessionUser=null,authChecked=false,authMode='login',activada=false,venceEn=null,activacionError='';
+/* COBRO DESACTIVADO TEMPORALMENTE - reactivar cuando Erika diga (2026-12-30: "Aún no habilites el cobro solo pon los botones pero deja abierta la cuenta para probarla"). Con COBRO_ACTIVO=false se entra directo tras iniciar sesión, sin código ni pausa por vencimiento; los botones de pago siguen visibles. Para reactivar el cobro, cambiar a true. */
+const COBRO_ACTIVO=false;
 let datosPara=null,ultimaSesion=null,syncTimer=null,syncing=false,syncQueued=false;
 let syncTexto='Respaldo automático activo';
 const payload=()=>({pets,care,spend});
@@ -103,7 +105,8 @@ const fechaVencimiento=()=>venceEn?venceEn.toLocaleDateString('es-MX',{day:'nume
 async function verificarVencimiento(){venceEn=null;
  try{const {data,error}=await sb.rpc('mi_vencimiento_mascota');if(error)throw error;venceEn=extraerVencimiento(data)}
  catch(err){console.warn('Vencimiento:',err?.message||err);venceEn=null}}
-async function verificarActivacion(){if(!sessionUser){activada=false;venceEn=null;return false}
+async function verificarActivacion(){if(!COBRO_ACTIVO){activada=true;venceEn=null;activacionError='';return true}
+ if(!sessionUser){activada=false;venceEn=null;return false}
  try{const {data,error}=await sb.rpc('mi_activacion_mascota');if(error)throw error;
   activada=esActivada(data);activacionError='';
   if(activada)await verificarVencimiento();else venceEn=null}
@@ -224,7 +227,7 @@ function authView(){return `<div style="text-align:center;padding-top:26px"><div
  <p class="msg" id="authMsg" role="status"></p></div>
  <h3 style="text-align:center">✦ Esto trae Mi Mascota ✦</h3>
  <div class="trae-grid">${trae.map(([t,d])=>`<div class="mini"><b>${t}</b><span>${d}</span></div>`).join('')}</div>
- ${precios()}<p style="text-align:center"><small>AppIA - 2026</small></p>`}
+ ${precios()}${waBtn()}<p style="text-align:center"><small>AppIA - 2026</small></p>`}
 function activacionView(){return `<div class="card"><h3>🐾 Activa Mi Mascota</h3>
  <p>Mi Mascota cuesta $119 mensuales o $999 la anualidad. Incluye perfiles, salud, rutina, peso, agenda con calendario en tu cel, gastos y respaldo en la nube.</p>
  ${precios()}
