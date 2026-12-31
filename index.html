@@ -41,13 +41,14 @@ dialog{width:min(420px,94vw);border:0;border-radius:24px;background:var(--bg);co
 .empty{text-align:center;padding:26px 16px}.empty .big{font-size:56px}
 .calbtns{display:flex;gap:6px;margin:-4px 0 12px}.calbtns button,.calbtns a{flex:1;text-align:center;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--soft);border:0;border-radius:12px;padding:9px 4px;cursor:pointer}
 .msg{color:#a33;font-size:14px;min-height:20px}
+.ico-fino{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.18em;flex:none}
 </style></head><body>
 <!-- AppIA: felicitación de festividad (día antes y día) -->
 <style>
 #appiaFestividad{position:relative;z-index:60;margin:calc(10px + env(safe-area-inset-top,0px)) auto 4px;width:min(680px,calc(100% - 24px));box-sizing:border-box;border-radius:22px;padding:18px 52px 18px 20px;color:#fffaf0;font-family:Georgia,'Times New Roman',serif;box-shadow:0 14px 34px rgba(43,7,20,.28);overflow:hidden;text-align:center}
 #appiaFestividad:before{content:"✦ ✧ ✦";position:absolute;inset:8px auto auto 14px;opacity:.75;font-size:13px;letter-spacing:6px}
 #appiaFestividad:after{content:"✦ ✧ ✦";position:absolute;inset:auto 14px 8px auto;opacity:.75;font-size:13px;letter-spacing:6px}
-#appiaFestividad .af-emoji{font-size:34px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+#appiaFestividad .af-ico{font-size:34px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 #appiaFestividad .af-titulo{font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.12;margin:0}
 #appiaFestividad .af-texto{font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45;margin:7px auto 0;max-width:520px}
 #appiaFestividad .af-cerrar{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
@@ -58,16 +59,18 @@ dialog{width:min(420px,94vw);border:0;border-radius:24px;background:var(--bg);co
 <script>
 (function(){
   var app="HuellIA";
+  var icoF=function(d){return '<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+  var iconos={sobre:icoF('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="m4 8 8 5.5L20 8"/><path d="M12 15.8s-2-1.3-2-2.6c0-.8.6-1.3 1.2-1.3.4 0 .7.2.8.5.1-.3.4-.5.8-.5.6 0 1.2.5 1.2 1.3 0 1.3-2 2.6-2 2.6Z"/>'),corazon:icoF('<path d="M12 20.2S4.7 15.6 2.9 11C1.7 8.2 3.4 5 6.4 5c2.3 0 4.2 1.6 5.6 3.4C13.4 6.6 15.3 5 17.6 5c3 0 4.7 3.2 3.5 6-1.8 4.6-9.1 9.2-9.1 9.2Z"/>'),vela:icoF('<path d="M12 3c1.4 1.8 2 3 2 4.3a2 2 0 1 1-4 0C10 6 10.6 4.8 12 3Z"/><path d="M9 12h6v8H9zM6.5 20h11M12 10.5V12"/>'),arbol:icoF('<path d="M12 3.5 15.5 8h-2.3L17 13H7l3.8-5H8.5Z"/><path d="M12 13v6M8.5 19.5h7M12 3.5V2.2"/>'),copas:icoF('<path d="M5 3.5h5.5l-.7 4.8a2.2 2.2 0 0 1-4.1 0Z"/><path d="M7.7 10.6v7M5 20.5h5.4M13.5 3.5H19l-.7 4.8a2.2 2.2 0 0 1-4.1 0Z"/><path d="M16.2 10.6v7M13.5 20.5h5.4"/>'),fuegos:icoF('<circle cx="12" cy="12" r="1.7"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/>')};
   var hoy=new Date();
   var md=String(hoy.getMonth()+1).padStart(2,"0")+"-"+String(hoy.getDate()).padStart(2,"0");
   var fiestas={
-    "02-13":{id:"san-valentin",clase:"af-valentin",emoji:"💌",titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana. 💖"},
-    "02-14":{id:"san-valentin",clase:"af-valentin",emoji:"💖",titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
-    "12-23":{id:"nochebuena",clase:"af-navidad",emoji:"🕯️",titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera. ✨"},
-    "12-24":{id:"nochebuena",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
-    "12-25":{id:"navidad",clase:"af-navidad",emoji:"🎄",titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa. ✨"},
-    "12-31":{id:"ano-nuevo",clase:"af-ano",emoji:"🥂",titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+". ✨"},
-    "01-01":{id:"ano-nuevo",clase:"af-ano",emoji:"🎆",titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día. ✨"}
+    "02-13":{id:"san-valentin",clase:"af-valentin",icono:"sobre",titulo:"Mañana es San Valentín",texto:"Que el amor —empezando por el tuyo— te encuentre en cada rincón. "+app+" te celebra hoy y mañana."},
+    "02-14":{id:"san-valentin",clase:"af-valentin",icono:"corazon",titulo:"¡Feliz San Valentín!",texto:"Hoy se celebra el amor en todas sus formas, y tú eres protagonista. Con cariño, "+app+"."},
+    "12-23":{id:"nochebuena",clase:"af-navidad",icono:"vela",titulo:"Mañana es Nochebuena",texto:"Que tu casa se llene de luz, calma y las personas que amas. "+app+" te acompaña en la espera."},
+    "12-24":{id:"nochebuena",clase:"af-navidad",icono:"arbol",titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
+    "12-25":{id:"navidad",clase:"af-navidad",icono:"arbol",titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa."},
+    "12-31":{id:"ano-nuevo",clase:"af-ano",icono:"copas",titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+"."},
+    "01-01":{id:"ano-nuevo",clase:"af-ano",icono:"fuegos",titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día."}
   };
   var f=fiestas[md]; if(!f) return;
   var clave="appia-festividad-cerrada-"+hoy.getFullYear()+"-"+md+"-"+f.id;
@@ -76,7 +79,7 @@ dialog{width:min(420px,94vw);border:0;border-radius:24px;background:var(--bg);co
     if(document.getElementById("appiaFestividad")) return;
     var caja=document.createElement("section");
     caja.id="appiaFestividad"; caja.className=f.clase; caja.setAttribute("role","status");
-    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-emoji" aria-hidden="true">'+f.emoji+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
+    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-ico" aria-hidden="true">'+(iconos[f.icono]||iconos.corazon)+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
     caja.querySelector(".af-titulo").textContent=f.titulo;
     caja.querySelector(".af-texto").textContent=f.texto;
     caja.querySelector(".af-cerrar").addEventListener("click",function(){
@@ -102,6 +105,10 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')};
 const fd=s=>new Date(s+'T12:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'});
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX');
+const icoF=d=>`<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO={pata:icoF('<ellipse cx="12" cy="15.8" rx="4.6" ry="3.6"/><ellipse cx="5.4" cy="11" rx="1.8" ry="2.5" transform="rotate(-18 5.4 11)"/><ellipse cx="9.2" cy="7.6" rx="1.9" ry="2.7" transform="rotate(-6 9.2 7.6)"/><ellipse cx="14.8" cy="7.6" rx="1.9" ry="2.7" transform="rotate(6 14.8 7.6)"/><ellipse cx="18.6" cy="11" rx="1.8" ry="2.5" transform="rotate(18 18.6 11)"/>'),perro:icoF('<path d="M6.2 4.8C4.3 6.6 4 10 5.8 11.8M17.8 4.8c1.9 1.8 2.2 5.2.4 7"/><circle cx="12" cy="13.2" r="6.3"/><circle cx="9.6" cy="12" r=".5" fill="currentColor"/><circle cx="14.4" cy="12" r=".5" fill="currentColor"/><path d="M10.6 15.6h2.8l-1.4 1.7Z"/><path d="M12 17.3v1.2"/>'),gato:icoF('<path d="M6 10 5 4.5 9.5 7M18 10l1-5.5L14.5 7"/><circle cx="12" cy="13.5" r="6.5"/><circle cx="9.6" cy="12.8" r=".5" fill="currentColor"/><circle cx="14.4" cy="12.8" r=".5" fill="currentColor"/><path d="M11 16h2l-1 1.2ZM3.5 14.5h3M17.5 14.5h3"/>'),ave:icoF('<path d="M5 15.5c5.5.8 11-3.4 11.8-9.3l2.7-1-1.6 2.6c1.4 6-3.3 11.7-9.7 11.7-1.7 0-3.2-.4-4.5-1.2Z"/><circle cx="15.3" cy="8.6" r=".5" fill="currentColor"/><path d="M8 13.5c2.2.2 4.4-.8 5.8-2.6M9 20.5l-1 1.5M12.5 20.3l-.3 1.7"/>'),conejo:icoF('<ellipse cx="8.8" cy="6.2" rx="2.2" ry="4.4" transform="rotate(-8 8.8 6.2)"/><ellipse cx="15.2" cy="6.2" rx="2.2" ry="4.4" transform="rotate(8 15.2 6.2)"/><circle cx="12" cy="15.5" r="5.8"/><circle cx="10" cy="14.8" r=".5" fill="currentColor"/><circle cx="14" cy="14.8" r=".5" fill="currentColor"/><path d="M11.2 17.4h1.6l-.8 1Z"/>'),casa:icoF('<path d="m4.5 11 7.5-6.5L19.5 11"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5.5h4V20"/>'),calendario:icoF('<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="8.5" cy="14" r=".6" fill="currentColor"/><circle cx="12" cy="14" r=".6" fill="currentColor"/><circle cx="15.5" cy="14" r=".6" fill="currentColor"/>'),dinero:icoF('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.3c-.7-.9-1.8-1.3-3-1.3-1.7 0-3 .9-3 2.2 0 3.1 6 1.7 6 4.1 0 1.3-1.3 2.2-3 2.2-1.2 0-2.3-.5-3-1.4"/>'),persona:icoF('<circle cx="12" cy="8" r="3.8"/><path d="M5 20.5c.8-3.8 3.4-5.8 7-5.8s6.2 2 7 5.8"/>'),nube:icoF('<path d="M7 19h10.5a4.3 4.3 0 0 0 .8-8.5A6.5 6.5 0 0 0 5.7 12 4 4 0 0 0 7 19Z"/>'),salud:icoF('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>'),tijeras:icoF('<circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="m8.2 7.6 11.3 10.9M8.2 16.4 19.5 5.5"/>'),bano:icoF('<path d="M12 3.2c3 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.9 6-11Z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3.4"/>'),celular:icoF('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'),camara:icoF('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.6-2.5h5.8L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="13" r="3.6"/>'),tarjeta:icoF('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M6.5 15h4"/>'),chat:icoF('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9.5L4 20Z"/><path d="M8.5 9.5h7M8.5 12.8h4.5"/>'),alerta:icoF('<path d="M12 4 2.8 20h18.4Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>'),peso:icoF('<rect x="5" y="4" width="14" height="16.5" rx="3"/><path d="M8.5 9.5a4 4 0 0 1 7 0"/><path d="m12 9.5 2-2.2M9 16.5h6"/>'),pastel:icoF('<path d="M5 20.5h14M6.5 20.5v-5.8h11v5.8"/><path d="M6.5 14.7c1.8 1.4 3.7-1.4 5.5 0s3.7-1.4 5.5 0M9.5 11.5V9M14.5 11.5V9"/><path d="M9.5 6.6c.6.7.6 1.4 0 2.1-.6-.7-.6-1.4 0-2.1ZM14.5 6.6c.6.7.6 1.4 0 2.1-.6-.7-.6-1.4 0-2.1Z"/>'),recibo:icoF('<path d="M6.5 3.5h11V20l-1.8-1.4L13.9 20l-1.9-1.4L10.1 20l-1.8-1.4L6.5 20Z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/>'),estrella:icoF('<path d="m12 3.6 2.6 5.2 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.9Z"/>'),pausa:icoF('<path d="M8.5 5v14M15.5 5v14"/>'),flor:icoF('<circle cx="12" cy="12" r="2"/><circle cx="12" cy="6.2" r="2.8"/><circle cx="17.2" cy="10" r="2.8"/><circle cx="15.4" cy="16.4" r="2.8"/><circle cx="8.6" cy="16.4" r="2.8"/><circle cx="6.8" cy="10" r="2.8"/>')};
+const icoMascota=p=>ICO[{Perro:'perro',Gato:'gato',Ave:'ave',Conejo:'conejo'}[p.sp]]||ICO[p.e]||ICO.pata;
+const icoCuidado=c=>ICO[c.i]||(c.c==='Salud'?ICO.salud:c.c==='Rutina'?ICO.tijeras:ICO.pata);
 let pets=[],care=[],spend=[];
 let view='inicio',cur=0,tab='Resumen',sel=day(0),month=day(0).slice(0,7);
 let sessionUser=null,authChecked=false,authMode='login',activada=false,venceEn=null,activacionError='';
@@ -167,18 +174,18 @@ async function enterSession(user){const key=user?.id||'';
  else{activada=false;venceEn=null}
  render()}
 /* ---------- Precios y pagos ---------- */
-const pagoAnual=()=>`<div class="precio anual"><span class="badge">⭐ MÁS CONVENIENTE</span><br><b>Anualidad $999</b>
+const pagoAnual=()=>`<div class="precio anual"><span class="badge">${ICO.estrella} MÁS CONVENIENTE</span><br><b>Anualidad $999</b>
  <div>Equivale a $83.25 al mes.</div><div class="ahorro">Precio normal $1,428 · ¡Ahorras $429!</div>
- <a class="btn pri" href="${LINK_ANUAL}">⭐ Pagar anualidad solo $999 · Mercado Pago</a></div>`;
+ <a class="btn pri" href="${LINK_ANUAL}">${ICO.estrella} Pagar anualidad solo $999 · Mercado Pago</a></div>`;
 const pagoMensual=()=>`<div class="precio"><b>$119 mensuales</b><div>Mi Mascota, todo el mes.</div>
- <a class="btn" href="${LINK_MENSUAL}">💳 Pagar mi mensualidad $119 · Mercado Pago</a></div>`;
+ <a class="btn" href="${LINK_MENSUAL}">${ICO.tarjeta} Pagar mi mensualidad $119 · Mercado Pago</a></div>`;
 const precios=()=>pagoAnual()+pagoMensual();
 const waBtn=()=>{const correo=sessionUser?.email||'';
  const texto='Hola Erika, ya pagué Mi Mascota. Mi correo es: '+correo;
- return `<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/529901038894?text=${encodeURIComponent(texto)}">💬 Ya pagué, pedir mi código</a>`};
+ return `<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/529901038894?text=${encodeURIComponent(texto)}">${ICO.chat} Ya pagué, pedir mi código</a>`};
 function avisoVencimiento(){const d=diasParaVencer();if(d===null||d<0||d>5)return '';
  const cuando=d===0?'hoy':d===1?'mañana':'en '+d+' días';
- return `<div class="card"><b>⚠️ Tu acceso vence ${cuando}</b>
+ return `<div class="card"><b>${ICO.alerta} Tu acceso vence ${cuando}</b>
  <p>Mi Mascota vence el ${fechaVencimiento()}. Renueva para no perder tu acceso: mensualidad de $119 o anualidad de $999.</p>${precios()}${waBtn()}</div>`}
 /* ---------- Calendario: .ics, Google y Outlook ---------- */
 const icsEsc=s=>String(s??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
@@ -198,32 +205,32 @@ const googleLink=c=>'https://calendar.google.com/calendar/render?action=TEMPLATE
 const outlookLink=c=>'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+
  encodeURIComponent(tituloEvento(c))+'&startdt='+c.d+'T09:00:00&enddt='+c.d+'T10:00:00&body='+
  encodeURIComponent('Cuidado de '+(pets[c.p]?.n||'tu mascota')+' registrado en Mi Mascota.');
-const calBtns=c=>`<div class="calbtns"><button data-a="ics" data-v="${care.indexOf(c)}">📱 Al cel</button>
+const calBtns=c=>`<div class="calbtns"><button data-a="ics" data-v="${care.indexOf(c)}">${ICO.celular} Al cel</button>
  <a target="_blank" rel="noopener" href="${googleLink(c)}">Google</a>
  <a target="_blank" rel="noopener" href="${outlookLink(c)}">Outlook</a></div>`;
 /* ---------- Vistas de la app ---------- */
-const av=p=>`<div class="av">${p.img?`<img src="${p.img}" alt="">`:esc(p.e||'🐾')}</div>`;
+const av=p=>`<div class="av">${p.img?`<img src="${p.img}" alt="">`:icoMascota(p)}</div>`;
 const row=(i,t,s,x='')=>`<div class="card row"><div class="ico">${i}</div><div><b>${esc(t)}</b><br><small>${esc(s)}</small></div>${x}</div>`;
 const state=c=>c.ok?'<span class="tag">Hecho</span>':c.d<day(0)?'<span class="tag r">Vencido</span>':c.d<=day(7)?'<span class="tag w">Próximo</span>':'<span class="tag">Programado</span>';
-const careRow=(c,cal=false)=>row(c.i||'🐾',c.t,(pets[c.p]?.n||'Mascota')+' · '+fd(c.d),
+const careRow=(c,cal=false)=>row(icoCuidado(c),c.t,(pets[c.p]?.n||'Mascota')+' · '+fd(c.d),
  `${state(c)}${c.ok?'':`<button data-a="ok" data-v="${care.indexOf(c)}" aria-label="Marcar hecho">✓</button>`}`)+(cal?calBtns(c):'');
 const list=(a,cal=false)=>[...a].sort((x,y)=>x.d.localeCompare(y.d)).map(c=>careRow(c,cal)).join('')||'<p class="mut">Sin cuidados registrados.</p>';
-const strip=()=>`<div class="pets">${pets.map((p,i)=>`<button class="pet ${i===cur?'on':''}" data-a="pet" data-v="${i}">${av(p)}<b>${esc(p.n)}</b><br><small>${esc(p.sp||'')}</small></button>`).join('')}<button class="pet" data-a="newpet"><div class="av">＋</div>Agregar</button></div>`;
-const vacioMascotas=()=>`<div class="card empty"><div class="big">🐶🐱</div><h1>¡Bienvenida a Mi Mascota!</h1>
+const strip=()=>`<div class="pets">${pets.map((p,i)=>`<button class="pet ${i===cur?'on':''}" data-a="pet" data-v="${i}">${av(p)}<b>${esc(p.n)}</b><br><small>${esc(p.sp||'')}</small></button>`).join('')}<button class="pet" data-a="newpet"><div class="av">+</div>Agregar</button></div>`;
+const vacioMascotas=()=>`<div class="card empty"><div class="big">${ICO.perro}${ICO.gato}</div><h1>¡Bienvenida a Mi Mascota!</h1>
  <p class="mut">Agrega a tu primera mascota y lleva su salud, su agenda y sus gastos en un solo lugar.</p>
  <button class="pri" data-a="newpet">Agregar mi primera mascota</button></div>`;
 function chart(w){const lo=Math.min(...w)*.95,hi=Math.max(...w)*1.02,pts=w.map((v,i)=>`${10+i*(280/Math.max(1,w.length-1))},${110-(v-lo)/(hi-lo||1)*95}`);
  return `<svg viewBox="0 0 300 120" role="img" aria-label="Evolución de peso"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="5" fill="var(--ac)"/>`).join('')}</svg>`}
 const V={
-inicio:()=>avisoVencimiento()+`<small>Hola 👋</small><h1>Tus peludos</h1>`+(pets.length?strip()+
+inicio:()=>avisoVencimiento()+`<small>Hola ${ICO.flor}</small><h1>Tus peludos</h1>`+(pets.length?strip()+
  `<h3>Para hoy y atrasado</h3>${list(care.filter(c=>!c.ok&&c.d<=day(0)))}
   <h3>Próximos cuidados</h3>${list(care.filter(c=>!c.ok&&c.d>day(0)))}
-  <h3>Último peso</h3>${pets.map(p=>row('⚖️',p.n,p.w.length?p.w.at(-1)+' kg':'Sin registro')).join('')}`:vacioMascotas())+
+  <h3>Último peso</h3>${pets.map(p=>row(ICO.peso,p.n,p.w.length?p.w.at(-1)+' kg':'Sin registro')).join('')}`:vacioMascotas())+
  `<p class="sync" id="syncEstado">${esc(syncTexto)}</p>`,
 mascotas:()=>{if(!pets.length)return `<h1>Mis mascotas</h1>`+vacioMascotas();
  const p=pets[cur],mine=c=>care.filter(x=>x.p===cur&&(!c||x.c===c));const body={
- Resumen:()=>row('🎂','Edad y sexo',(p.age||'Sin registro')+' · '+(p.sex||'Sin indicar'))+row('⚠️','Alergias',p.al||'Sin registro')+'<h3>Siguientes cuidados</h3>'+list(mine().filter(c=>!c.ok)),
- Salud:()=>row('⚠️','Alergias',p.al||'Sin registro')+'<h3>Vacunas, desparasitación y consultas</h3>'+list(mine('Salud')),
+ Resumen:()=>row(ICO.pastel,'Edad y sexo',(p.age||'Sin registro')+' · '+(p.sex||'Sin indicar'))+row(ICO.alerta,'Alergias',p.al||'Sin registro')+'<h3>Siguientes cuidados</h3>'+list(mine().filter(c=>!c.ok)),
+ Salud:()=>row(ICO.alerta,'Alergias',p.al||'Sin registro')+'<h3>Vacunas, desparasitación y consultas</h3>'+list(mine('Salud')),
  Rutina:()=>`<div class="card"><b>Peso (kg)</b>${p.w.length?chart(p.w):'<p class="mut">Aún no registras su peso.</p>'}<button data-a="weight">Registrar peso</button></div><h3>Higiene y rutina</h3>`+list(mine('Rutina')),
  Galería:()=>`<div class="card" style="text-align:center">${av(p)}<p>Sube una foto de ${esc(p.n)}</p><input type="file" id="ph" accept="image/*"></div>`};
  return `<h1>Mis mascotas</h1>${strip()}<div class="card hero"><div><h1>${esc(p.n)}</h1><small>${esc(p.br||p.sp||'')}</small></div>${av(p)}</div>
@@ -232,39 +239,39 @@ mascotas:()=>{if(!pets.length)return `<h1>Mis mascotas</h1>`+vacioMascotas();
 agenda:()=>{const [y,m]=month.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7;
  let g=[...'LMMJVSD'].map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(first);
  for(let i=1;i<=new Date(y,m,0).getDate();i++){const d=month+'-'+String(i).padStart(2,'0');
-  g+=`<button data-a="day" data-v="${d}" class="${d===sel?'sel':''}">${i}${care.some(c=>c.d===d)?'<br>🐾':''}</button>`}
+  g+=`<button data-a="day" data-v="${d}" class="${d===sel?'sel':''}">${i}${care.some(c=>c.d===d)?'<br>'+ICO.pata:''}</button>`}
  const proximos=care.filter(c=>!c.ok&&c.d>=day(0));
  return `<h1>Agenda</h1><div class="row" style="justify-content:space-between"><button data-a="mon" data-v="-1" aria-label="Mes anterior">‹</button>
  <b>${new Date(y,m-1,1).toLocaleDateString('es-MX',{month:'long',year:'numeric'})}</b>
  <button data-a="mon" data-v="1" aria-label="Mes siguiente">›</button></div>
  <div class="card cal">${g}</div><h3>${fd(sel)}</h3>${list(care.filter(c=>c.d===sel),true)}
  <p class="mut">Envía cada cuidado al calendario de tu celular, a Google o a Outlook. El archivo del cel trae alarma un día antes.</p>
- ${proximos.length?'<button class="pri" data-a="icsall">📅 Descargar todos los cuidados próximos (.ics)</button>':''}
+ ${proximos.length?'<button class="pri" data-a="icsall">'+ICO.calendario+' Descargar todos los cuidados próximos (.ics)</button>':''}
  <button class="pri" data-a="newcare">Agregar cuidado</button>`},
 gastos:()=>{const t=spend.reduce((s,x)=>s+ +x.a,0),by={};spend.forEach(x=>by[x.c]=(by[x.c]||0)+ +x.a);
  return `<h1>Gastos</h1><div class="card hero"><div><small>Total registrado</small><h1>${money(t)}</h1></div></div>`+
  (spend.length?`<div class="card">${Object.entries(by).map(([c,a])=>`<div>${esc(c)} · <b>${money(a)}</b><div class="bar" style="width:${t?a/t*100:0}%"></div></div><br>`).join('')}</div>
- ${spend.map(x=>row('🧾',x.c,pets[x.p]?.n||'Mascota',money(x.a))).join('')}`
- :`<div class="card empty"><div class="big">🧾</div><p class="mut">Aún no registras gastos. Agrega el primero: alimento, veterinario, estética…</p></div>`)+
+ ${spend.map(x=>row(ICO.recibo,x.c,pets[x.p]?.n||'Mascota',money(x.a))).join('')}`
+ :`<div class="card empty"><div class="big">${ICO.recibo}</div><p class="mut">Aún no registras gastos. Agrega el primero: alimento, veterinario, estética…</p></div>`)+
  `<button class="pri" data-a="newspend">Agregar gasto</button>`},
-perfil:()=>`<h1>Perfil</h1>${row('👤','Tu cuenta',sessionUser?.email||'')}
+perfil:()=>`<h1>Perfil</h1>${row(ICO.persona,'Tu cuenta',sessionUser?.email||'')}
  <div class="card"><b>Suscripción Mi Mascota</b><br><small>$119 MXN al mes · $999 MXN al año (precio normal $1,428, ahorras $429)</small>
  ${venceEn?`<br><small>Tu acceso vence el ${fechaVencimiento()}.</small>`:''}</div>
  ${precios()}${waBtn()}
- ${row('☁️','Respaldo en la nube','Tus mascotas, cuidados y gastos se respaldan automáticamente.')}
+ ${row(ICO.nube,'Respaldo en la nube','Tus mascotas, cuidados y gastos se respaldan automáticamente.')}
  <p class="sync" id="syncEstado">${esc(syncTexto)}</p>
  <button class="pri" data-a="logout">Cerrar sesión</button>
  <p style="text-align:center"><small>AppIA - 2026</small></p>`};
 /* ---------- Login, activación y pausa ---------- */
-const trae=[['🐾 Perfiles de tus mascotas','Foto, raza, edad, sexo y alergias de cada peludo.'],
- ['💉 Salud','Vacunas, desparasitación y consultas con aviso de vencido o próximo.'],
- ['🛁 Rutina y peso','Baño, corte e higiene, y su peso con gráfica.'],
- ['📅 Agenda','Calendario mensual con todos sus cuidados.'],
- ['📱 Calendario en tu cel','Envía cada cuidado a tu celular, Google u Outlook, con alarma un día antes.'],
- ['💰 Gastos','Alimento, veterinario y más, con gráfica por categoría.'],
- ['📸 Galería','La foto de cada mascota en su perfil.'],
- ['☁️ Respaldo en la nube','Todo guardado y sincronizado en tu cuenta.']];
-function authView(){return `<div style="text-align:center;padding-top:26px"><div style="font-size:72px">🐶🐱</div>
+const trae=[[ICO.pata,'Perfiles de tus mascotas','Foto, raza, edad, sexo y alergias de cada peludo.'],
+ [ICO.salud,'Salud','Vacunas, desparasitación y consultas con aviso de vencido o próximo.'],
+ [ICO.bano,'Rutina y peso','Baño, corte e higiene, y su peso con gráfica.'],
+ [ICO.calendario,'Agenda','Calendario mensual con todos sus cuidados.'],
+ [ICO.celular,'Calendario en tu cel','Envía cada cuidado a tu celular, Google u Outlook, con alarma un día antes.'],
+ [ICO.dinero,'Gastos','Alimento, veterinario y más, con gráfica por categoría.'],
+ [ICO.camara,'Galería','La foto de cada mascota en su perfil.'],
+ [ICO.nube,'Respaldo en la nube','Todo guardado y sincronizado en tu cuenta.']];
+function authView(){return `<div style="text-align:center;padding-top:26px"><div style="font-size:72px">${ICO.perro}${ICO.gato}</div>
  <h1>Mi Mascota</h1><p>Todo lo que necesitas para cuidar a tus mascotas, organizado en un solo lugar.</p><p><b>Libre de publicidad</b></p></div>
  <div class="card"><h3>${authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'}</h3>
  <form id="authForm"><label>Correo<input type="email" id="authEmail" placeholder="correo@ejemplo.com" required autocomplete="email"></label>
@@ -273,9 +280,9 @@ function authView(){return `<div style="text-align:center;padding-top:26px"><div
  <button class="pri" data-a="authmode" style="background:var(--soft);color:var(--ink)">${authMode==='login'?'¿No tienes cuenta? Regístrate':'Ya tengo cuenta'}</button>
  <p class="msg" id="authMsg" role="status"></p></div>
  <h3 style="text-align:center">✦ Esto trae Mi Mascota ✦</h3>
- <div class="trae-grid">${trae.map(([t,d])=>`<div class="mini"><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+ <div class="trae-grid">${trae.map(([i,t,d])=>`<div class="mini"><b>${i} ${t}</b><span>${d}</span></div>`).join('')}</div>
  ${precios()}${waBtn()}<p style="text-align:center"><small>AppIA - 2026</small></p>`}
-function activacionView(){return `<div class="card"><h3>🐾 Activa Mi Mascota</h3>
+function activacionView(){return `<div class="card"><h3>${ICO.pata} Activa Mi Mascota</h3>
  <p>Mi Mascota cuesta $119 mensuales o $999 la anualidad. Incluye perfiles, salud, rutina, peso, agenda con calendario en tu cel, gastos y respaldo en la nube.</p>
  ${precios()}
  <p>¿Ya pagaste? Pide tu código de activación por WhatsApp y escríbelo aquí. Sin código no se puede entrar.</p>
@@ -286,7 +293,7 @@ function activacionView(){return `<div class="card"><h3>🐾 Activa Mi Mascota</
  <button class="pri" data-a="logout" style="background:var(--soft);color:var(--ink)">Cerrar sesión</button>
  <p class="msg" id="actMsg" role="status">${esc(activacionError)}</p></div>
  <p style="text-align:center"><small>AppIA - 2026</small></p>`}
-function pausaView(){return `<div class="card"><h3>⏸️ Mi Mascota está en pausa</h3>
+function pausaView(){return `<div class="card"><h3>${ICO.pausa} Mi Mascota está en pausa</h3>
  <p>Tu acceso venció el ${fechaVencimiento()}. Renueva tu mensualidad de $119 o elige la anualidad de $999 y sigue usando Mi Mascota con todo guardado.</p>
  ${precios()}
  <p>¿Ya pagaste? Avísanos con el botón de Soporte y te confirmamos tu acceso.</p>
@@ -298,12 +305,12 @@ function pausaView(){return `<div class="card"><h3>⏸️ Mi Mascota está en pa
 /* ---------- Render y acciones ---------- */
 function render(){const enApp=authChecked&&sessionUser&&activada&&!accesoVencido();
  $('#n').style.display=enApp?'flex':'none';
- if(!authChecked){$('#m').innerHTML='<div class="card empty"><div class="big">🐾</div><p>Cargando…</p></div>';return}
+ if(!authChecked){$('#m').innerHTML='<div class="card empty"><div class="big">'+ICO.pata+'</div><p>Cargando…</p></div>';return}
  if(!sessionUser){$('#m').innerHTML=authView();bindAuth();return}
  if(!activada){$('#m').innerHTML=activacionView();bindActivacion();return}
  if(accesoVencido()){$('#m').innerHTML=pausaView();return}
  $('#m').innerHTML=V[view]();
- $('#n').innerHTML=[['inicio','🏠','Inicio'],['mascotas','🐾','Mascotas'],['agenda','📅','Agenda'],['gastos','💰','Gastos'],['perfil','👤','Perfil']]
+ $('#n').innerHTML=[['inicio',ICO.casa,'Inicio'],['mascotas',ICO.pata,'Mascotas'],['agenda',ICO.calendario,'Agenda'],['gastos',ICO.dinero,'Gastos'],['perfil',ICO.persona,'Perfil']]
   .map(([k,i,t])=>`<button data-a="go" data-v="${k}" class="${k===view?'act':''}"><span>${i}</span>${t}</button>`).join('');
  const ph=$('#ph');if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);
   i.onload=()=>{const k=Math.min(1,400/Math.max(i.width,i.height)),c=document.createElement('canvas');
@@ -340,7 +347,7 @@ function formMascota(){ask('Nueva mascota',
   <label>Raza<input name="br"></label><label>Edad aproximada<input name="age"></label>
   <label>Sexo<select name="sex">${opt(['Hembra','Macho','Sin indicar'])}</select></label>
   <label>Alergias<input name="al" placeholder="Sin registro"></label>`,
- f=>{cur=pets.push({...f,e:{Perro:'🐶',Gato:'🐱',Ave:'🐦',Conejo:'🐰'}[f.sp]||'🐾',al:f.al||'Sin registro',w:[]})-1;view='mascotas';tab='Resumen'})}
+ f=>{cur=pets.push({...f,e:{Perro:'perro',Gato:'gato',Ave:'ave',Conejo:'conejo'}[f.sp]||'pata',al:f.al||'Sin registro',w:[]})-1;view='mascotas';tab='Resumen'})}
 document.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,v}=b.dataset;
  if(a==='authmode'){authMode=authMode==='login'?'signup':'login';render();return}
  if(a==='logout'){await sb.auth.signOut();return}
@@ -358,7 +365,7 @@ document.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;con
    <label>Qué es<input name="t" required placeholder="Vacuna, baño, consulta…"></label>
    <label>Tipo<select name="c">${opt(['Salud','Rutina'])}</select></label>
    <label>Fecha<input type="date" name="d" value="${view==='agenda'?sel:day(0)}" required></label>`,
-   f=>care.push({...f,p:+f.p,i:f.c==='Salud'?'🩺':'✂️'}))}
+   f=>care.push({...f,p:+f.p,i:f.c==='Salud'?'salud':'tijeras'}))}
  if(a==='weight')ask('Registrar peso','<label>Peso en kg<input type="number" step="0.1" min="0.1" name="w" required></label>',f=>pets[cur].w.push(+f.w));
  if(a==='newspend'){if(!pets.length){formMascota()}
   else ask('Nuevo gasto',`<label>Mascota<select name="p">${pets.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('')}</select></label>
