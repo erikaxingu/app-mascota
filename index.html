@@ -128,7 +128,7 @@ const pagoMensual=()=>`<div class="precio"><b>$119 mensuales</b><div>Mi Mascota,
 const precios=()=>pagoAnual()+pagoMensual();
 const waBtn=()=>{const correo=sessionUser?.email||'';
  const texto='Hola Erika, ya pagué Mi Mascota. Mi correo es: '+correo;
- return `<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/529995379406?text=${encodeURIComponent(texto)}">💬 Ya pagué, pedir mi código</a>`};
+ return `<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/529901038894?text=${encodeURIComponent(texto)}">💬 Ya pagué, pedir mi código</a>`};
 function avisoVencimiento(){const d=diasParaVencer();if(d===null||d<0||d>5)return '';
  const cuando=d===0?'hoy':d===1?'mañana':'en '+d+' días';
  return `<div class="card"><b>⚠️ Tu acceso vence ${cuando}</b>
@@ -242,7 +242,7 @@ function activacionView(){return `<div class="card"><h3>🐾 Activa Mi Mascota</
 function pausaView(){return `<div class="card"><h3>⏸️ Mi Mascota está en pausa</h3>
  <p>Tu acceso venció el ${fechaVencimiento()}. Renueva tu mensualidad de $119 o elige la anualidad de $999 y sigue usando Mi Mascota con todo guardado.</p>
  ${precios()}
- <p>¿Ya pagaste? Avísanos por WhatsApp y te confirmamos tu acceso.</p>
+ <p>¿Ya pagaste? Avísanos por WhatsApp de soporte al +52 990 103 8894 y te confirmamos tu acceso.</p>
  ${waBtn()}
  <button class="pri" data-a="verificar">Ya pagué, verificar</button>
  <button class="pri" data-a="logout" style="background:var(--soft);color:var(--ink)">Cerrar sesión</button>
