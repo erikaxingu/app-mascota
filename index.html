@@ -218,7 +218,7 @@ const trae=[['🐾 Perfiles de tus mascotas','Foto, raza, edad, sexo y alergias 
  ['📸 Galería','La foto de cada mascota en su perfil.'],
  ['☁️ Respaldo en la nube','Todo guardado y sincronizado en tu cuenta.']];
 function authView(){return `<div style="text-align:center;padding-top:26px"><div style="font-size:72px">🐶🐱</div>
- <h1>Mi Mascota</h1><p>Todo lo que necesitas para cuidar a tus mascotas, organizado en un solo lugar.</p></div>
+ <h1>Mi Mascota</h1><p>Todo lo que necesitas para cuidar a tus mascotas, organizado en un solo lugar.</p><p><b>Libre de publicidad</b></p></div>
  <div class="card"><h3>${authMode==='login'?'Iniciar sesión':'Crear cuenta nueva'}</h3>
  <form id="authForm"><label>Correo<input type="email" id="authEmail" placeholder="correo@ejemplo.com" required autocomplete="email"></label>
  <label>Contraseña<input type="password" id="authPass" placeholder="Contraseña (mín. 6 caracteres)" required minlength="6" autocomplete="${authMode==='login'?'current-password':'new-password'}"></label>
